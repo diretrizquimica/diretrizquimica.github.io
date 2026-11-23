@@ -1,6 +1,6 @@
 # Site da Diretriz Consultoria Química e Representações
 
-Site institucional (página única) da Diretriz Consultoria Química e Representações Ltda, de Salvador - BA.
+Site institucional (página única) da Diretriz Consultoria Química e Representações Ltda, de Lauro de Freitas - BA.
 
 **Versão de avaliação.** A página está marcada para não aparecer no Google (`noindex`). Quando o site for publicado no endereço oficial, essa marca precisa ser removida do `index.html`.
 
