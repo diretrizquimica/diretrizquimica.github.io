@@ -1,0 +1,26 @@
+name: Despertador do Supabase
+
+# O Supabase grátis "dorme" depois de 7 dias sem uso.
+# Este robô faz uma consulta simples a cada 3 dias para mantê-lo acordado.
+# Se a consulta falhar, o GitHub manda um e-mail avisando.
+
+on:
+  schedule:
+    - cron: "17 12 */3 * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  acordar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta simples no banco
+        run: |
+          curl -fsS "https://gztosvxurglpvwlxsfez.supabase.co/rest/v1/segmentos?select=slug&limit=1" \
+            -H "apikey: sb_publishable_jIN7z6WnSi69WhOsI466Zg_6t48DnQl"
+      - name: Mantém este robô ligado (o GitHub desliga robôs parados há 60 dias)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/despertador.yml/enable"
