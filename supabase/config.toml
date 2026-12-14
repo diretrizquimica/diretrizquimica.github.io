@@ -296,6 +296,11 @@ max_frequency = "5s"
 # enabled = true
 # uri = "pg-functions://<database>/<schema>/<hook_name>"
 
+# E-mails do login (confirmação de cadastro, senha nova) saem pelo banco: Brevo na produção, Mailpit aqui.
+[auth.hook.send_email]
+enabled = true
+uri = "pg-functions://postgres/public/enviar_email_auth"
+
 # Configure one of the supported SMS providers: `twilio`, `twilio_verify`, `messagebird`, `textlocal`, `vonage`.
 [auth.sms.twilio]
 enabled = false

@@ -10,6 +10,8 @@ select vault.create_secret('mailpit',                                       'avi
 select vault.create_secret('avisos.diretriz@example.com',                   'aviso_destino');
 select vault.create_secret('site.diretriz@example.com',                     'aviso_remetente');
 select vault.create_secret('http://127.0.0.1:5500/painel.html#cadastros',   'aviso_link_painel');
+-- Endereço da API (usado no link dos e-mails de confirmação e senha nova)
+select vault.create_secret('http://127.0.0.1:54321',                       'supabase_url');
 
 insert into public.documentos (segmento_id, titulo, tipo, numero, ano, descricao, link_externo) values
   ((select id from public.segmentos where slug = 'cosmeticos'),
