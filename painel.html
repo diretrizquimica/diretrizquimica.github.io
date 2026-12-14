@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel da Diretriz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap">
+      <p class="hero__local">Uso interno</p>
+      <h1>Painel da Diretriz</h1>
+      <p>Aprove cadastros, cuide da biblioteca de legislações e publique as Notas da Diretriz.</p>
+    </div>
+  </section>
+
+  <section class="pagina-corpo">
+    <div class="wrap">
+      <div id="msg" hidden></div>
+
+      <div id="painel" hidden>
+        <div class="abas" role="tablist">
+          <button class="aba" type="button" role="tab" data-aba="cadastros" aria-selected="true">Cadastros<span class="num" id="num-pendentes" hidden></span></button>
+          <button class="aba" type="button" role="tab" data-aba="biblioteca" aria-selected="false">Biblioteca</button>
+          <button class="aba" type="button" role="tab" data-aba="notas" aria-selected="false">Notas</button>
+          <span class="abas__extra">
+            <a class="link-simples" href="biblioteca.html">Ver como cliente</a>
+            <button class="link-simples" type="button" id="sair">Sair</button>
+          </span>
+        </div>
+
+        <!-- ============ CADASTROS ============ -->
+        <div class="painel-aba" data-painel="cadastros">
+          <div class="barra">
+            <div class="filtros" id="filtro-cad" role="group" aria-label="Situação"></div>
+            <button class="btn btn--linha btn--mini" type="button" id="exportar">Baixar lista de informativos (planilha)</button>
+          </div>
+          <div id="lista-cad"><p class="carregando">Carregando…</p></div>
+        </div>
+
+        <!-- ============ BIBLIOTECA ============ -->
+        <div class="painel-aba" data-painel="biblioteca" hidden>
+          <div class="duas-colunas">
+            <div class="cartao-form">
+              <h2 id="titulo-form-doc">Adicionar legislação</h2>
+              <form id="form-doc" novalidate>
+                <input type="hidden" name="doc_id">
+                <div class="form-linha">
+                  <label class="campo"><span>Segmento</span><select name="segmento_id" required></select></label>
+                  <label class="campo"><span>Tipo</span><select name="tipo"></select></label>
+                </div>
+                <div class="form-linha">
+                  <label class="campo"><span>Número <small>(opcional)</small></span><input name="numero" placeholder="Ex.: 752"></label>
+                  <label class="campo"><span>Ano <small>(opcional)</small></span><input name="ano" inputmode="numeric" maxlength="4" placeholder="Ex.: 2022"></label>
+                </div>
+                <label class="campo"><span>Título</span><input name="titulo" required placeholder="Ex.: Rotulagem de produtos de higiene pessoal, cosméticos e perfumes"></label>
+                <label class="campo"><span>Comentário da Diretriz <small>(opcional)</small></span><textarea name="descricao" rows="3" placeholder="Um resumo do que a legislação trata, para ajudar o cliente."></textarea></label>
+                <label class="campo"><span>Link do site oficial <small>(opcional)</small></span><input name="link_externo" type="url" placeholder="https://"></label>
+                <label class="campo"><span>Arquivo PDF <small>(opcional, até 20 MB)</small></span><input name="arquivo" type="file" accept="application/pdf"></label>
+                <label class="opcao" id="caixa-remover" hidden><input type="checkbox" name="remover_arquivo"><span>Remover o PDF atual <small id="arquivo-atual"></small></span></label>
+                <p class="ajuda">Informe o link, o PDF ou os dois.</p>
+                <div class="form-acoes">
+                  <button class="btn" type="submit">Salvar na biblioteca</button>
+                  <button class="link-simples" type="button" id="cancelar-doc" hidden>Cancelar edição</button>
+                </div>
+              </form>
+              <hr class="separador">
+              <form id="form-seg" class="form-segmento" novalidate>
+                <label class="campo"><span>Criar um novo segmento <small>(nova "prateleira")</small></span><input name="nome" placeholder="Ex.: Alimentos"></label>
+                <button class="btn btn--linha btn--mini" type="submit">Criar</button>
+              </form>
+            </div>
+            <div>
+              <div class="barra"><h2>Na biblioteca</h2><span class="ajuda" id="total-docs"></span></div>
+              <div id="lista-docs"><p class="carregando">Carregando…</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ NOTAS ============ -->
+        <div class="painel-aba" data-painel="notas" hidden>
+          <div id="bloco-lista-notas">
+            <div class="barra"><h2>Notas da Diretriz</h2><button class="btn btn--mini" type="button" id="nova-nota">Escrever nova nota</button></div>
+            <ul class="lista-admin" id="lista-notas"><li class="carregando">Carregando…</li></ul>
+          </div>
+          <div class="cartao-form" id="bloco-editor" hidden>
+            <h2 id="titulo-editor">Nova nota</h2>
+            <form id="form-nota" novalidate>
+              <input type="hidden" name="nota_id">
+              <label class="campo"><span>Título</span><input name="titulo" required></label>
+              <label class="campo"><span>Resumo <small>(aparece na lista de notas, até 300 letras)</small></span><textarea name="resumo" rows="2" maxlength="300"></textarea></label>
+              <div class="campo editor-nota"><span>Texto da nota</span><div id="editor"></div></div>
+              <label class="opcao"><input type="checkbox" name="publicada"><span>Publicar no site <small>Desmarcado, a nota fica guardada como rascunho e ninguém vê.</small></span></label>
+              <div class="form-acoes" style="margin-top:20px">
+                <button class="btn" type="submit">Salvar nota</button>
+                <button class="link-simples" type="button" id="cancelar-nota">Cancelar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.js"></script>
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module" src="js/painel.js"></script>
+</body>
+</html>

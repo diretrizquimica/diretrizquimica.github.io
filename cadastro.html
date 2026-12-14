@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro | Área do cliente | Diretriz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap estreito">
+      <p class="hero__local">Área do cliente</p>
+      <h1>Cadastro</h1>
+      <p>Cadastre-se para acessar a biblioteca de legislações da Diretriz, organizada por segmento. Depois de confirmar o seu e-mail, a Diretriz analisa o cadastro e libera o acesso.</p>
+    </div>
+  </section>
+
+  <section class="pagina-corpo">
+    <div class="wrap estreito">
+      <div id="msg" hidden></div>
+
+      <div class="cartao-form" id="bloco-form">
+        <form id="form-cadastro" novalidate>
+          <div class="form-linha">
+            <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="name" required></label>
+            <label class="campo"><span>Empresa</span><input name="empresa" autocomplete="organization" required></label>
+          </div>
+          <div class="form-linha">
+            <label class="campo"><span>CNPJ <small>(opcional)</small></span><input name="cnpj" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00"></label>
+            <label class="campo"><span>Telefone / WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(71) 90000-0000" required></label>
+          </div>
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+          <div class="form-linha">
+            <label class="campo"><span>Senha</span><input name="senha" type="password" autocomplete="new-password" minlength="8" required><small class="ajuda">Pelo menos 8 caracteres.</small></label>
+            <label class="campo"><span>Repita a senha</span><input name="senha2" type="password" autocomplete="new-password" minlength="8" required></label>
+          </div>
+
+          <fieldset class="grupo-opcoes">
+            <legend>Quais segmentos interessam à sua empresa?</legend>
+            <div class="opcoes" id="segmentos"><p class="carregando">Carregando…</p></div>
+          </fieldset>
+
+          <fieldset class="grupo-opcoes">
+            <legend>Para finalizar</legend>
+            <div class="opcoes">
+              <label class="opcao opcao--larga">
+                <input type="checkbox" name="termos" required>
+                <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+              </label>
+              <label class="opcao opcao--larga">
+                <input type="checkbox" name="informativos">
+                <span>Quero receber informativos da Diretriz por e-mail e WhatsApp.
+                  <small>Opcional. Você pode cancelar quando quiser.</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-acoes">
+            <button class="btn" type="submit">Enviar cadastro</button>
+            <a class="link-simples" href="entrar.html">Já tenho cadastro</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module" src="js/cadastro.js"></script>
+</body>
+</html>

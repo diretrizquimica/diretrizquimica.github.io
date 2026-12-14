@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas da Diretriz | Diretriz Consultoria Química</title>
+  <meta name="description" content="Notas da Diretriz: comentários sobre legislações sanitárias e assuntos do setor de cosméticos, saneantes e produtos para saúde.">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap">
+      <p class="hero__local">Notas da Diretriz</p>
+      <h1>Legislação e assuntos do setor, comentados</h1>
+      <p>Comentários da Diretriz sobre legislações sanitárias e temas de interesse para indústrias e distribuidoras.</p>
+    </div>
+  </section>
+  <section class="pagina-corpo">
+    <div class="wrap">
+      <div id="msg" hidden></div>
+      <div class="notas-lista" id="lista"><p class="carregando">Carregando…</p></div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module">
+  import { sb, configurado, traduzErro, aviso, esc, dataBR } from './js/sb.js';
+
+  const lista = document.getElementById('lista');
+  const msg = document.getElementById('msg');
+
+  async function carregar() {
+    if (!configurado) { lista.innerHTML = '<p class="vazio">As notas da Diretriz chegam em breve.</p>'; return; }
+    const { data, error } = await sb.from('notas')
+      .select('titulo, slug, resumo, publicada_em')
+      .eq('publicada', true)
+      .order('publicada_em', { ascending: false });
+    if (error) { lista.innerHTML = ''; aviso(msg, 'erro', esc(traduzErro(error))); return; }
+    if (!data.length) { lista.innerHTML = '<p class="vazio">As notas da Diretriz chegam em breve.</p>'; return; }
+    lista.innerHTML = data.map(n => `
+      <a class="nota-cartao" href="nota.html?n=${encodeURIComponent(n.slug)}">
+        <time datetime="${esc(n.publicada_em)}">${dataBR(n.publicada_em)}</time>
+        <h3>${esc(n.titulo)}</h3>
+        ${n.resumo ? `<p>${esc(n.resumo)}</p>` : ''}
+        <span class="ler">Ler a nota →</span>
+      </a>`).join('');
+  }
+  carregar();
+</script>
+</body>
+</html>

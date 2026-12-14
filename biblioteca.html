@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca de legislações | Área do cliente | Diretriz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap medio">
+      <p class="hero__local">Área do cliente</p>
+      <h1>Biblioteca de legislações</h1>
+      <p>Legislações organizadas por segmento. Escolha um segmento ou procure pelo nome ou número.</p>
+    </div>
+  </section>
+
+  <section class="pagina-corpo">
+    <div class="wrap medio">
+      <div id="msg" hidden></div>
+
+      <div id="area" hidden>
+        <div class="saudacao">
+          <p>Olá, <strong id="nome"></strong>! <span id="link-painel"></span></p>
+          <label class="opcao" title="Você pode mudar quando quiser">
+            <input type="checkbox" id="informativos">
+            <span>Receber informativos da Diretriz</span>
+          </label>
+          <button class="link-simples" type="button" id="sair">Sair</button>
+        </div>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Segmentos"></div>
+        <label class="campo busca"><span class="sr-only">Procurar</span>
+          <input type="search" id="busca" placeholder="Procurar por nome, número ou assunto…">
+        </label>
+        <div id="lista"><p class="carregando">Carregando a biblioteca…</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module" src="js/biblioteca.js"></script>
+</body>
+</html>

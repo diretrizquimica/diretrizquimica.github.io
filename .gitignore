@@ -1,0 +1,9 @@
+# Logins de teste do ambiente local (nunca vai para o GitHub)
+TESTE-LOCAL.md
+
+# Variáveis e chaves locais
+.env
+.env.*
+
+# Dependências
+node_modules/

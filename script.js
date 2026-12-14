@@ -23,7 +23,7 @@
     if (e.key === 'Escape' && nav.classList.contains('aberto')) definirMenu(false);
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 960 && nav.classList.contains('aberto')) definirMenu(false);
+    if (window.innerWidth > 1100 && nav.classList.contains('aberto')) definirMenu(false);
   });
 
   // Ano do rodapé

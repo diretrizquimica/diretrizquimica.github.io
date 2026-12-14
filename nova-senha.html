@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova senha | Área do cliente | Diretriz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap estreito">
+      <p class="hero__local">Área do cliente</p>
+      <h1>Criar senha nova</h1>
+    </div>
+  </section>
+  <section class="pagina-corpo">
+    <div class="wrap estreito">
+      <div id="msg" hidden></div>
+      <div class="cartao-form" id="bloco-form" hidden>
+        <form id="form-senha" novalidate>
+          <label class="campo"><span>Senha nova</span><input type="password" name="senha" autocomplete="new-password" minlength="8" required><small class="ajuda">Pelo menos 8 caracteres.</small></label>
+          <label class="campo"><span>Repita a senha nova</span><input type="password" name="senha2" autocomplete="new-password" minlength="8" required></label>
+          <div class="form-acoes"><button class="btn" type="submit">Salvar senha nova</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module">
+  import { sb, configurado, sessaoAtual, meuPerfil, destinoDoPerfil, traduzErro, aviso, esc } from './js/sb.js';
+
+  const msg = document.getElementById('msg');
+  const bloco = document.getElementById('bloco-form');
+  const form = document.getElementById('form-senha');
+
+  async function iniciar() {
+    if (!configurado) { aviso(msg, 'info', 'A área do cliente estará disponível em breve.'); return; }
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const sessao = await sessaoAtual();
+    if (!sessao || hash.get('error_description')) {
+      aviso(msg, 'erro', 'Este link expirou ou já foi usado. Peça um novo em <a href="entrar.html">Entrar › Esqueci minha senha</a>.');
+      return;
+    }
+    bloco.hidden = false;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const senha = form.senha.value, senha2 = form.senha2.value;
+    if (senha.length < 8) { aviso(msg, 'erro', 'A senha precisa ter pelo menos 8 caracteres.'); return; }
+    if (senha !== senha2) { aviso(msg, 'erro', 'As duas senhas estão diferentes.'); return; }
+    const botao = form.querySelector('button');
+    botao.disabled = true;
+    const { error } = await sb.auth.updateUser({ password: senha });
+    botao.disabled = false;
+    if (error) { aviso(msg, 'erro', esc(traduzErro(error))); return; }
+    bloco.hidden = true;
+    const perfil = await meuPerfil().catch(() => null);
+    aviso(msg, 'ok', `<strong>Senha alterada!</strong> <a href="${destinoDoPerfil(perfil)}">Continuar</a>`);
+  });
+
+  iniciar();
+</script>
+</body>
+</html>

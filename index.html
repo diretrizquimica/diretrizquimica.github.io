@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,10 +65,11 @@
 
     <nav class="nav" id="nav" aria-label="Menu principal">
       <a href="#servicos">Serviços</a>
-      <a href="#como-trabalhamos">Como trabalhamos</a>
       <a href="#sobre">Sobre</a>
+      <a href="notas.html">Notas</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
+      <a href="entrar.html" class="nav__area" data-area>Área do cliente</a>
       <a class="btn btn--pequeno" href="https://wa.me/5571999911297?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Diretriz%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-whats"/></svg>WhatsApp
       </a>
@@ -217,8 +219,31 @@
     </div>
   </section>
 
+  <!-- ================= BIBLIOTECA (convite) ================= -->
+  <section class="secao secao--compacta" id="biblioteca">
+    <div class="wrap">
+      <div class="convite">
+        <div>
+          <p class="hero__local">Área do cliente</p>
+          <h2>Biblioteca de legislações</h2>
+          <p>Legislações sanitárias organizadas por segmento, num só lugar, com comentários da Diretriz. Faça o seu cadastro: a Diretriz analisa e libera o seu acesso.</p>
+          <div class="acoes">
+            <a class="btn" href="cadastro.html">Quero me cadastrar</a>
+            <a class="btn btn--linha" href="entrar.html">Já tenho cadastro</a>
+          </div>
+        </div>
+        <ul>
+          <li>Cosméticos</li>
+          <li>Saneantes</li>
+          <li>Produtos para saúde</li>
+          <li>Legislação geral</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= COMO TRABALHAMOS ================= -->
-  <section class="secao" id="como-trabalhamos">
+  <section class="secao secao--borda" id="como-trabalhamos">
     <div class="wrap">
       <header class="secao__topo">
         <h2>Como trabalhamos</h2>
@@ -310,6 +335,18 @@
           </a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= NOTAS RECENTES (aparece quando houver notas publicadas) ================= -->
+  <section class="secao secao--borda" id="notas-recentes" hidden>
+    <div class="wrap">
+      <header class="secao__topo">
+        <h2>Notas da Diretriz</h2>
+        <p>Comentários sobre legislações e assuntos do setor.</p>
+      </header>
+      <div class="notas-lista" id="lista-notas-recentes"></div>
+      <p class="secao__nota"><a href="notas.html">Ver todas as notas</a></p>
     </div>
   </section>
 
@@ -412,8 +449,10 @@
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
           <li><a href="#sobre">Sobre</a></li>
+          <li><a href="notas.html">Notas da Diretriz</a></li>
+          <li><a href="entrar.html">Área do cliente</a></li>
           <li><a href="#duvidas">Dúvidas frequentes</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
         </ul>
       </div>
       <div>
@@ -435,5 +474,6 @@
 </a>
 
 <script src="script.js"></script>
+<script type="module" src="js/inicio.js"></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | Área do cliente | Diretriz</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap estreito">
+      <p class="hero__local">Área do cliente</p>
+      <h1>Biblioteca de legislações</h1>
+      <p>Entre com o seu e-mail e senha para acessar as legislações organizadas por segmento.</p>
+    </div>
+  </section>
+
+  <section class="pagina-corpo">
+    <div class="wrap estreito">
+      <div id="msg" hidden></div>
+
+      <!-- Entrar -->
+      <div class="cartao-form" id="bloco-entrar">
+        <h2>Entrar</h2>
+        <form id="form-entrar" novalidate>
+          <label class="campo"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
+          <div class="form-acoes">
+            <button class="btn" type="submit">Entrar</button>
+            <button class="link-simples" type="button" id="abrir-esqueci">Esqueci minha senha</button>
+          </div>
+        </form>
+        <hr class="separador">
+        <p>Ainda não tem cadastro? <a class="link-simples" href="cadastro.html">Cadastre-se aqui</a>. A Diretriz analisa o cadastro e libera o seu acesso.</p>
+      </div>
+
+      <!-- Esqueci minha senha -->
+      <div class="cartao-form" id="bloco-esqueci" hidden>
+        <h2>Esqueci minha senha</h2>
+        <p>Digite o e-mail do cadastro. Vamos enviar um link para você criar uma senha nova.</p>
+        <form id="form-esqueci" novalidate>
+          <label class="campo"><span>E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+          <div class="form-acoes">
+            <button class="btn" type="submit">Enviar link</button>
+            <button class="link-simples" type="button" id="voltar-entrar">Voltar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Situação do cadastro (pendente / recusado) -->
+      <div class="cartao-form" id="bloco-situacao" hidden>
+        <div id="situacao-texto"></div>
+        <div class="form-acoes">
+          <button class="btn btn--linha" type="button" id="sair">Sair</button>
+          <a class="link-simples" href="index.html#contato">Falar com a Diretriz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module" src="js/entrar.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nota da Diretriz | Diretriz Consultoria Química</title>
+  <meta name="description" content="Nota da Diretriz Consultoria Química sobre legislação sanitária.">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+</head>
+<body>
+<main id="conteudo">
+  <section class="pagina-topo">
+    <div class="wrap estreito">
+      <p class="hero__local"><a class="link-simples" href="notas.html">← Notas da Diretriz</a></p>
+      <h1 id="titulo">Carregando…</h1>
+    </div>
+  </section>
+  <section class="pagina-corpo">
+    <div class="wrap estreito">
+      <div id="msg" hidden></div>
+      <article class="artigo" id="artigo" hidden>
+        <time id="data"></time>
+        <div class="artigo__corpo" id="corpo"></div>
+        <div class="artigo__rodape">
+          <p><strong>Ficou com alguma dúvida sobre este assunto?</strong> Fale com a Diretriz.</p>
+          <a class="btn" id="whats" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+</script>
+<script type="module">
+  import DOMPurify from 'https://cdn.jsdelivr.net/npm/dompurify@3.4.17/+esm';
+  import { sb, configurado, traduzErro, aviso, esc, dataBR } from './js/sb.js';
+
+  const msg = document.getElementById('msg');
+  const titulo = document.getElementById('titulo');
+
+  function naoEncontrada() {
+    titulo.textContent = 'Nota não encontrada';
+    aviso(msg, 'info', 'Esta nota não existe ou foi retirada do site. <a href="notas.html">Ver todas as notas</a>.');
+  }
+
+  async function carregar() {
+    const slug = new URLSearchParams(location.search).get('n');
+    if (!configurado || !slug) { naoEncontrada(); return; }
+    const { data, error } = await sb.from('notas')
+      .select('titulo, resumo, conteudo, publicada_em')
+      .eq('slug', slug).eq('publicada', true).maybeSingle();
+    if (error) { titulo.textContent = 'Notas da Diretriz'; aviso(msg, 'erro', esc(traduzErro(error))); return; }
+    if (!data) { naoEncontrada(); return; }
+
+    document.title = `${data.titulo} | Notas da Diretriz`;
+    if (data.resumo) document.querySelector('meta[name=description]').setAttribute('content', data.resumo);
+    titulo.textContent = data.titulo;
+    const quando = document.getElementById('data');
+    quando.textContent = dataBR(data.publicada_em);
+    quando.setAttribute('datetime', data.publicada_em);
+    document.getElementById('corpo').innerHTML = DOMPurify.sanitize(data.conteudo, { ADD_ATTR: ['target'] });
+    document.querySelectorAll('#corpo a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+    document.getElementById('whats').href = 'https://wa.me/5571999911297?text=' +
+      encodeURIComponent(`Olá! Li a nota "${data.titulo}" no site da Diretriz e gostaria de conversar.`);
+    document.getElementById('artigo').hidden = false;
+  }
+  carregar();
+</script>
+</body>
+</html>

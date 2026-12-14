@@ -1,0 +1,5 @@
+# GitHub Pages: arquivos do repositório que NÃO vão para o site
+exclude:
+  - supabase
+  - ferramentas
+  - README.md

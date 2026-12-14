@@ -267,9 +267,9 @@ strong { color: var(--tinta); font-weight: 600; }
 }
 
 /* ==========================================================
-   Tablet
+   Menu recolhido (botão "Menu") em telas até 1100px
    ========================================================== */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .menu-btn {
     display: inline-flex; align-items: center;
     padding: 9px 16px;
@@ -289,7 +289,12 @@ strong { color: var(--tinta); font-weight: 600; }
   .nav.aberto { display: flex; }
   .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 18px; }
   .nav .btn { margin-top: 18px; padding: 14px 20px; font-size: 16px; }
+}
 
+/* ==========================================================
+   Tablet
+   ========================================================== */
+@media (max-width: 960px) {
   .hero { padding: 48px 0 72px; }
   .hero__grade { grid-template-columns: 1fr; }
   .hero__arte { display: none; }
