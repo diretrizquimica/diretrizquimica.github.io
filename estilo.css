@@ -94,14 +94,48 @@ strong { color: var(--tinta); font-weight: 600; }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 .hero__arte svg { display: block; width: 100%; height: auto; }
-.m-fundo { fill: var(--papel-2); }
-.m-ligacao line { stroke: var(--verde); stroke-width: 2.5; stroke-linecap: round; }
-.m-anel polygon { fill: var(--cartao); stroke: var(--verde); stroke-width: 2.5; stroke-linejoin: round; }
-.m-aromatico circle { fill: none; stroke: var(--cobre); stroke-width: 1.5; stroke-opacity: .55; }
-.m-no circle { fill: var(--verde); }
-.m-no .m-no--cobre { fill: var(--cobre); }
-.m-atomo circle { fill: var(--papel); stroke: var(--verde); stroke-width: 2; }
-.m-atomo text { font-family: var(--sans); font-weight: 600; font-size: 14px; fill: var(--verde); text-anchor: middle; dominant-baseline: central; }
+/* Frasco do topo: o contorno se desenha, o líquido enche e só depois vêm as bolhas e o vapor */
+.hero__arte svg * { transform-box: fill-box; transform-origin: center; }
+.f-fundo { fill: var(--papel-2); animation: aparecer .8s ease both; }
+.f-vidro {
+  fill: var(--cartao); stroke: var(--verde); stroke-width: 2.5; stroke-linejoin: round;
+  stroke-dasharray: 100;
+  animation: desenhar 1.6s cubic-bezier(.55, .1, .3, 1) .2s both, preencher .6s ease 1.4s both;
+}
+.f-boca { fill: var(--papel); stroke: var(--verde); stroke-width: 2.5; animation: surgir .4s cubic-bezier(.3, 1.6, .5, 1) 1.3s both; }
+.f-marcas line {
+  stroke: var(--verde); stroke-width: 2; stroke-linecap: round; stroke-opacity: .45;
+  stroke-dasharray: 100; animation: desenhar .4s ease calc(1.7s + var(--i) * .15s) both;
+}
+.f-nivel { animation: encher 1.4s cubic-bezier(.3, .7, .4, 1) 1.9s both; }
+.f-liquido { fill: #c6dacd; animation: onda-liquido 3.2s linear infinite; }
+.f-liquido--fundo { fill: #edd3c3; animation-duration: 4.6s; animation-direction: reverse; }
+.f-bolhas circle {
+  fill: var(--cartao); stroke: var(--verde); stroke-width: 1.5; opacity: 0;
+  animation: subir var(--d) ease-in calc(var(--atraso) + 3.1s) infinite;
+}
+.f-vapor polygon {
+  fill: none; stroke: var(--cobre); stroke-width: 2.2; stroke-linejoin: round; opacity: 0;
+  animation: vapor 4.5s ease-out calc(var(--atraso) + 3.3s) infinite;
+}
+@keyframes aparecer { from { transform: scale(.9); opacity: 0; } }
+@keyframes desenhar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes preencher { from { fill-opacity: 0; } }
+@keyframes surgir { from { transform: scale(0); opacity: 0; } }
+@keyframes encher { from { transform: translateY(80px); } }
+@keyframes onda-liquido { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+@keyframes subir {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(3px, -30px); }
+  80% { opacity: 1; }
+  100% { transform: translate(-2px, -62px); opacity: 0; }
+}
+@keyframes vapor {
+  0% { transform: translate(0, 12px) rotate(0) scale(.6); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(var(--dx), -34px) rotate(90deg) scale(1.35); opacity: 0; }
+}
 
 /* ---------- Seções ---------- */
 .secao { padding: 96px 0; }
@@ -165,6 +199,22 @@ strong { color: var(--tinta); font-weight: 600; }
 .passo:last-child::after { display: none; }
 .passo h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 1.8rem; line-height: 1.1; }
 .passo p { margin: 0; }
+/* Os passos se montam quando aparecem na tela: número, linha e texto, um depois do outro */
+.passo { --p: 0; }
+.passo:nth-child(2) { --p: 1; }
+.passo:nth-child(3) { --p: 2; }
+.passo:nth-child(4) { --p: 3; }
+.passo::before { animation: surgir .45s cubic-bezier(.3, 1.6, .5, 1) calc(var(--p) * .45s) both; }
+.passo::after { transform-origin: left center; animation: linha .4s ease calc(var(--p) * .45s + .25s) both; }
+.passo h3, .passo p { animation: subir-texto .5s ease calc(var(--p) * .45s + .1s) both; }
+@keyframes linha { from { transform: scaleX(0); } }
+@keyframes subir-texto { from { opacity: 0; transform: translateY(10px); } }
+/* Enquanto não aparecem na tela, as animações ficam esperando (o script tira o "esperando") */
+[data-animar].esperando *, [data-animar].esperando *::before, [data-animar].esperando *::after { animation-play-state: paused; }
+/* Partes do site surgindo de leve ao rolar (o script marca quais e quando) */
+.revelar { opacity: 0; }
+.revelar.visto { animation: revelar .7s cubic-bezier(.2, .7, .3, 1) var(--atraso, 0s) both; }
+@keyframes revelar { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* Por que a Diretriz */
 .secao--verde { background: var(--verde); color: #c9d8d0; }
@@ -203,7 +253,8 @@ strong { color: var(--tinta); font-weight: 600; }
 }
 .faq details[open] summary::after { transform: rotate(45deg); background: var(--cartao); }
 .faq summary:hover { color: var(--cobre); }
-.faq details p { margin: 0 0 24px; max-width: 40em; padding-right: 48px; }
+.faq details p { margin: 0 0 24px; max-width: 40em; padding-right: 48px; overflow: hidden; }
+.faq details.fechando summary::after { transform: none; background: none; }
 
 /* Sobre */
 .sobre { display: grid; grid-template-columns: 1.25fr .75fr; gap: 72px; align-items: start; }
@@ -265,6 +316,9 @@ strong { color: var(--tinta); font-weight: 600; }
   .contato, .whats { transition: none; }
   .contato:hover, .whats:hover { transform: none; }
   .nav.aberto::before { animation: none; }
+  .hero__arte svg * { animation: none; }
+  .f-bolhas circle { opacity: .9; }
+  .passo::before, .passo::after, .passo h3, .passo p { animation: none; }
 }
 
 @keyframes escurecer { from { opacity: 0; } }
@@ -308,7 +362,7 @@ strong { color: var(--tinta); font-weight: 600; }
 @media (max-width: 960px) {
   .hero { padding: 48px 0 72px; }
   .hero__grade { grid-template-columns: 1fr; }
-  .hero__arte { display: none; }
+  .hero__arte { width: min(300px, 80%); margin: 0 auto; }
   .hero h1 { max-width: 18ch; }
   .secao { padding: 72px 0; }
   .frentes, .contatos { grid-template-columns: 1fr; }
@@ -330,6 +384,8 @@ strong { color: var(--tinta); font-weight: 600; }
   .logo__img { height: 40px; }
   .rodape__logo { height: 46px; }
   .hero__sub { font-size: 1.08rem; }
+  .hero__grade { gap: 36px; }
+  .hero__arte { width: min(250px, 72%); }
   .acoes .btn { flex: 1 1 100%; }
   .secao { padding: 60px 0; }
   .secao__topo { margin-bottom: 32px; }

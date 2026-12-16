@@ -94,38 +94,41 @@
         </div>
       </div>
 
-      <div class="hero__arte" aria-hidden="true">
+      <div class="hero__arte" aria-hidden="true" data-animar>
+        <!-- Frasco de laboratório: se desenha ao abrir a página, enche e depois borbulha (animação em estilo.css) -->
         <svg viewBox="40 60 400 350">
-          <circle class="m-fundo" cx="232" cy="215" r="155"/>
-          <g class="m-ligacao">
-            <line x1="128.04" y1="130" x2="76.08" y2="100"/>
-            <line x1="335.88" y1="190" x2="387.84" y2="220"/>
-            <line x1="283.92" y1="280" x2="335.88" y2="310"/>
+          <defs>
+            <clipPath id="dentro-do-frasco">
+              <path d="M214,100 L214,180 L152,298 Q144,318 166,318 L298,318 Q320,318 312,298 L250,180 L250,100 Z"/>
+            </clipPath>
+          </defs>
+          <circle class="f-fundo" cx="232" cy="215" r="155"/>
+          <g class="f-vapor">
+            <polygon style="--atraso:0s;--dx:-14px" points="232,90 239.79,94.5 239.79,103.5 232,108 224.21,103.5 224.21,94.5"/>
+            <polygon style="--atraso:1.5s;--dx:12px" points="232,92 238.06,95.5 238.06,102.5 232,106 225.94,102.5 225.94,95.5"/>
+            <polygon style="--atraso:3s;--dx:-4px" points="232,89 240.66,94 240.66,104 232,109 223.34,104 223.34,94"/>
           </g>
-          <g class="m-anel">
-            <polygon points="180,100 231.96,130 231.96,190 180,220 128.04,190 128.04,130"/>
-            <polygon points="283.92,100 335.88,130 335.88,190 283.92,220 231.96,190 231.96,130"/>
-            <polygon points="231.96,190 283.92,220 283.92,280 231.96,310 180,280 180,220"/>
+          <path class="f-vidro" pathLength="100" d="M214,100 L214,180 L152,298 Q144,318 166,318 L298,318 Q320,318 312,298 L250,180 L250,100 Z"/>
+          <g clip-path="url(#dentro-do-frasco)">
+            <g class="f-nivel">
+              <path class="f-liquido f-liquido--fundo" d="M60,244 q20,-7 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 L420,330 L60,330 Z"/>
+              <path class="f-liquido" d="M60,250 q20,-7 40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 t40,0 L420,330 L60,330 Z"/>
+            </g>
+            <g class="f-bolhas">
+              <circle style="--d:3.2s;--atraso:0s" cx="196" cy="312" r="5"/>
+              <circle style="--d:2.6s;--atraso:.8s" cx="232" cy="314" r="3.5"/>
+              <circle style="--d:3.6s;--atraso:1.6s" cx="262" cy="310" r="6"/>
+              <circle style="--d:2.8s;--atraso:2.2s" cx="214" cy="314" r="3"/>
+              <circle style="--d:3.4s;--atraso:.4s" cx="280" cy="312" r="4"/>
+              <circle style="--d:3s;--atraso:2.8s" cx="244" cy="312" r="4.5"/>
+            </g>
           </g>
-          <g class="m-aromatico">
-            <circle cx="180" cy="160" r="26"/>
-            <circle cx="283.92" cy="160" r="26"/>
-            <circle cx="231.96" cy="250" r="26"/>
+          <g class="f-marcas">
+            <line style="--i:0" pathLength="100" x1="168" y1="292" x2="184" y2="292"/>
+            <line style="--i:1" pathLength="100" x1="176" y1="272" x2="188" y2="272"/>
+            <line style="--i:2" pathLength="100" x1="186" y1="252" x2="198" y2="252"/>
           </g>
-          <g class="m-no">
-            <circle cx="180" cy="100" r="4.5"/><circle cx="231.96" cy="130" r="4.5"/>
-            <circle cx="180" cy="220" r="4.5"/><circle cx="128.04" cy="190" r="4.5"/>
-            <circle cx="128.04" cy="130" r="4.5"/><circle cx="283.92" cy="100" r="4.5"/>
-            <circle cx="335.88" cy="130" r="4.5"/><circle cx="335.88" cy="190" r="4.5"/>
-            <circle cx="283.92" cy="220" r="4.5"/><circle cx="283.92" cy="280" r="4.5"/>
-            <circle cx="231.96" cy="310" r="4.5"/><circle cx="180" cy="280" r="4.5"/>
-            <circle class="m-no--cobre" cx="231.96" cy="190" r="7"/>
-          </g>
-          <g class="m-atomo">
-            <circle cx="76.08" cy="100" r="18"/><text x="76.08" y="100">N</text>
-            <circle cx="387.84" cy="220" r="18"/><text x="387.84" y="220">O</text>
-            <circle cx="335.88" cy="310" r="21"/><text x="335.88" y="310">OH</text>
-          </g>
+          <rect class="f-boca" x="206" y="92" width="52" height="10" rx="5"/>
         </svg>
       </div>
     </div>
@@ -250,7 +253,7 @@
         <p>Um caminho simples, do primeiro contato até a empresa regularizada.</p>
       </header>
 
-      <ol class="passos">
+      <ol class="passos" data-animar>
         <li class="passo">
           <h3>Conversa inicial</h3>
           <p>Você conta o que a empresa faz e o que precisa: abrir, regularizar, renovar ou registrar um produto.</p>
