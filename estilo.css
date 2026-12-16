@@ -264,7 +264,10 @@ strong { color: var(--tinta); font-weight: 600; }
   html { scroll-behavior: auto; }
   .contato, .whats { transition: none; }
   .contato:hover, .whats:hover { transform: none; }
+  .nav.aberto::before { animation: none; }
 }
+
+@keyframes escurecer { from { opacity: 0; } }
 
 /* ==========================================================
    Menu recolhido (botão "Menu") em telas até 1100px
@@ -287,6 +290,14 @@ strong { color: var(--tinta); font-weight: 600; }
     box-shadow: 0 16px 30px rgba(20, 36, 30, .08);
   }
   .nav.aberto { display: flex; }
+  /* Com o menu aberto, a página atrás fica escurecida e parada (tocar nela fecha o menu) */
+  .nav.aberto::before {
+    content: ""; position: fixed; inset: var(--topo) 0 0 0; z-index: -1;
+    background: rgba(20, 36, 30, .45);
+    animation: escurecer .2s ease-out;
+  }
+  body:has(.nav.aberto) { overflow: hidden; }
+  body:has(.nav.aberto) .whats { display: none; }
   .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 18px; }
   .nav .btn { margin-top: 18px; padding: 14px 20px; font-size: 16px; }
 }
@@ -335,6 +346,8 @@ strong { color: var(--tinta); font-weight: 600; }
   .rodape__grade { grid-template-columns: 1fr; gap: 28px; }
   .whats { right: 16px; bottom: 16px; padding: 15px; }
   .whats span { display: none; }
+  /* Espaço no fim da página para o botão do WhatsApp não tampar o rodapé */
+  body:has(.whats) .rodape { padding-bottom: 88px; }
 }
 
 @media (max-width: 380px) {

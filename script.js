@@ -17,7 +17,9 @@
     definirMenu(!nav.classList.contains('aberto'));
   });
   nav.addEventListener('click', function (e) {
-    if (e.target.closest('a')) definirMenu(false);
+    // Fecha ao tocar num link ou no fundo escurecido abaixo do menu
+    var noFundo = e.target === nav && e.clientY > nav.getBoundingClientRect().bottom;
+    if (e.target.closest('a') || noFundo) definirMenu(false);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('aberto')) definirMenu(false);

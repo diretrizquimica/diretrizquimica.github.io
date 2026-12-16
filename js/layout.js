@@ -68,7 +68,11 @@ function ligarMenu() {
     botao.textContent = aberto ? 'Fechar' : 'Menu';
   };
   botao.addEventListener('click', () => definir(!nav.classList.contains('aberto')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) definir(false); });
+  nav.addEventListener('click', e => {
+    // Fecha ao tocar num link ou no fundo escurecido abaixo do menu
+    const noFundo = e.target === nav && e.clientY > nav.getBoundingClientRect().bottom;
+    if (e.target.closest('a') || noFundo) definir(false);
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') definir(false); });
   const aoRolar = () => topo.classList.toggle('rolou', window.scrollY > 8);
   window.addEventListener('scroll', aoRolar, { passive: true });
