@@ -14,7 +14,7 @@ select vault.create_secret('COLE_AQUI_A_CHAVE_DO_BREVO',  'aviso_chave');
 select vault.create_secret('diretriz.quimica@uol.com.br', 'aviso_destino');
 select vault.create_secret('diretriz.quimica@uol.com.br', 'aviso_remetente');
 -- Quando o site tiver o domínio próprio, trocar este endereço:
-select vault.create_secret('https://diretrizquimica.github.io/painel.html#cadastros', 'aviso_link_painel');
+select vault.create_secret('https://diretrizquimica.com.br/painel.html#cadastros', 'aviso_link_painel');
 
 
 -- ---------------------------------------------------------------------

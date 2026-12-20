@@ -1,7 +1,7 @@
 # Site da Diretriz Consultoria Química e Representações
 
 Site da Diretriz Consultoria Química e Representações Ltda, de Lauro de Freitas - BA.
-No ar em https://diretrizquimica.github.io/ (GitHub Pages).
+No ar em https://diretrizquimica.com.br/ (GitHub Pages).
 
 ## Página pública
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://diretrizquimica.github.io/sitemap.xml
+Sitemap: https://diretrizquimica.com.br/sitemap.xml
