@@ -182,6 +182,40 @@ strong { color: var(--tinta); font-weight: 600; }
 .coluna { padding-top: 20px; border-top: 2px solid var(--verde); }
 .coluna h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 1.8rem; line-height: 1.1; }
 .coluna p { margin: 0; font-size: .98rem; }
+/* Desenhos de traço dos segmentos: mesmo traço do frasco do topo; se desenham um depois do outro */
+.seg-arte { width: 76px; height: 76px; margin: 0 0 14px; }
+.seg-arte svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.seg-arte svg * { transform-box: fill-box; transform-origin: center; }
+.seg-arte svg .s-giro { transform-box: view-box; transform-origin: 0 0; } /* o curativo já vem girado pelo próprio desenho */
+.colunas4 .coluna { --p: 0; }
+.colunas4 .coluna:nth-child(2) { --p: 1; }
+.colunas4 .coluna:nth-child(3) { --p: 2; }
+.colunas4 .coluna:nth-child(4) { --p: 3; }
+.s-fundo { fill: var(--papel-2); animation: aparecer .6s ease calc(var(--p) * .2s) both; }
+.s-traco {
+  fill: var(--cartao); stroke: var(--verde); stroke-width: 2.4; stroke-linejoin: round;
+  animation: desenhar-seg 1.1s cubic-bezier(.55, .1, .3, 1) calc(var(--p) * .2s + .15s) backwards, preencher .5s ease calc(var(--p) * .2s + .9s) both;
+}
+.s-traco--tampa { fill: var(--papel); }
+.s-linha {
+  fill: none; stroke: var(--verde); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  animation: desenhar-seg .6s ease calc(var(--p) * .2s + .7s) backwards;
+}
+.s-marca {
+  stroke: var(--verde); stroke-width: 2; stroke-linecap: round; stroke-opacity: .45;
+  animation: desenhar-seg .4s ease calc(var(--p) * .2s + 1.2s) backwards;
+}
+.s-liquido { animation: encher-pouco .9s cubic-bezier(.3, .7, .4, 1) calc(var(--p) * .2s + 1s) both; }
+.s-liquido--rosa { fill: #edd3c3; }
+.s-liquido--verde { fill: #c6dacd; }
+.s-almofada { fill: #c6dacd; animation: preencher .5s ease calc(var(--p) * .2s + 1s) both; }
+.s-furos circle { fill: var(--verde); fill-opacity: .45; animation: preencher .4s ease calc(var(--p) * .2s + 1.2s) both; }
+.s-cobre { fill: var(--cobre); animation: surgir .45s cubic-bezier(.3, 1.6, .5, 1) calc(var(--p) * .2s + 1.4s) both; }
+.s-cobre--cruz { fill: none; stroke: var(--cobre); stroke-width: 2.6; stroke-linecap: round; }
+.s-cobre--pequena { stroke-width: 2.2; animation-delay: calc(var(--p) * .2s + 1.6s); }
+@keyframes encher-pouco { from { transform: translateY(24px); } }
+/* Traço tracejado só enquanto se desenha; no fim volta a ser contínuo (sem emenda no começo do traço) */
+@keyframes desenhar-seg { from { stroke-dasharray: 100 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100 100; stroke-dashoffset: 0; } }
 
 /* Como trabalhamos */
 .passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: passo; }
@@ -319,6 +353,7 @@ strong { color: var(--tinta); font-weight: 600; }
   .hero__arte svg * { animation: none; }
   .f-bolhas circle { opacity: .9; }
   .passo::before, .passo::after, .passo h3, .passo p { animation: none; }
+  .seg-arte svg * { animation: none; }
 }
 
 @keyframes escurecer { from { opacity: 0; } }
@@ -397,6 +432,8 @@ strong { color: var(--tinta); font-weight: 600; }
   .passo::before { grid-row: span 2; margin: 0; }
   .passo h3 { padding-top: 6px; font-size: 1.6rem; }
   .coluna h3, .motivo h3 { font-size: 1.6rem; }
+  .colunas4 .coluna { display: grid; grid-template-columns: 60px 1fr; gap: 0 18px; align-items: start; }
+  .seg-arte { width: 60px; height: 60px; margin: 0; grid-row: span 2; }
   .faq summary { font-size: 1.4rem; padding: 18px 0; }
   .faq details p { padding-right: 0; }
   .rodape__grade { grid-template-columns: 1fr; gap: 28px; }
