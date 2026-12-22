@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O GitHub Pages mostra esta página em qualquer endereço que não existe,
+       então os caminhos partem sempre da raiz do site -->
+  <base href="/">
+  <title>Página não encontrada | Diretriz Consultoria Química</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f0e8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icone-192.png" sizes="192x192" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="area.css">
+  <style>
+    .nao-achou { padding: 72px 0 112px; }
+    .nao-achou__grade { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+    .nao-achou h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; margin-bottom: 18px; }
+    .nao-achou__texto { font-size: 1.12rem; max-width: 32em; margin-bottom: 30px; }
+    .nao-achou__botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .nao-achou__atalhos { border-top: 1px solid var(--linha); padding-top: 22px; }
+    .nao-achou__atalhos p { font-size: 15px; color: var(--suave); margin-bottom: 10px; }
+    .nao-achou__atalhos ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .nao-achou__atalhos a { color: var(--verde); font-weight: 500; }
+    .nao-achou__arte { width: min(380px, 100%); justify-self: center; }
+    .nao-achou__arte svg { display: block; width: 100%; height: auto; }
+    .nao-achou__arte .interrogacao { font-family: var(--serif); font-size: 92px; fill: var(--cobre); }
+    @media (max-width: 860px) {
+      .nao-achou { padding: 40px 0 80px; }
+      .nao-achou__grade { grid-template-columns: 1fr; gap: 28px; }
+      .nao-achou__arte { width: min(230px, 64%); grid-row: 1; }
+      .nao-achou__botoes .btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+<main id="conteudo">
+  <section class="nao-achou">
+    <div class="wrap nao-achou__grade">
+      <div>
+        <p class="hero__local">Erro 404</p>
+        <h1>Página não encontrada</h1>
+        <p class="nao-achou__texto">O endereço que você abriu não existe ou mudou de lugar. Pode ter sido um erro de digitação no link.</p>
+        <div class="nao-achou__botoes">
+          <a class="btn" href="index.html">Voltar ao início</a>
+          <a class="btn btn--linha" href="https://wa.me/5571999911297" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+        <div class="nao-achou__atalhos">
+          <p>Talvez você esteja procurando:</p>
+          <ul>
+            <li><a href="index.html#servicos">Serviços</a></li>
+            <li><a href="index.html#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="index.html#contato">Contato</a></li>
+            <li><a href="entrar.html">Área do cliente</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Frasco vazio com um ponto de interrogação, no mesmo traço do frasco da página inicial -->
+      <div class="nao-achou__arte" aria-hidden="true">
+        <svg viewBox="40 60 400 350">
+          <circle cx="232" cy="215" r="155" fill="#ebe5d9"/>
+          <path d="M214,100 L214,180 L152,298 Q144,318 166,318 L298,318 Q320,318 312,298 L250,180 L250,100 Z" fill="#fbf9f4" stroke="#1d4a3b" stroke-width="2.5" stroke-linejoin="round"/>
+          <g stroke="#1d4a3b" stroke-width="2" stroke-linecap="round" stroke-opacity=".45">
+            <line x1="168" y1="292" x2="184" y2="292"/>
+            <line x1="176" y1="272" x2="188" y2="272"/>
+            <line x1="186" y1="252" x2="198" y2="252"/>
+          </g>
+          <rect x="206" y="92" width="52" height="10" rx="5" fill="#f4f0e8" stroke="#1d4a3b" stroke-width="2.5"/>
+          <text class="interrogacao" x="232" y="292" text-anchor="middle">?</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { montarLayout } from './js/layout.js';
+  montarLayout();
+  // Com o <base>, o "Pular para o conteúdo" levaria à página inicial: aponta para esta mesma página
+  const pular = document.querySelector('.pular');
+  if (pular) pular.setAttribute('href', location.href.split('#')[0] + '#conteudo');
+</script>
+</body>
+</html>
