@@ -1,12 +1,12 @@
 name: Despertador do Supabase
 
 # O Supabase grátis "dorme" depois de 7 dias sem uso.
-# Este robô faz uma consulta simples a cada 3 dias para mantê-lo acordado.
+# Este robô faz uma consulta simples todos os dias para mantê-lo acordado.
 # Se a consulta falhar, o GitHub manda um e-mail avisando.
 
 on:
   schedule:
-    - cron: "17 12 */3 * *"
+    - cron: "17 12 * * *"
   workflow_dispatch:
 
 permissions:
